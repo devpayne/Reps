@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>Reps — Player Evaluation</title>
+<title>Reps — The Player Rating Standard</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAIRklEQVR4nO2Za2wU1xXHf3d2Z/ZlY8OCjamBBDDYDm0qNxUQEFBCSpQKIwwqKMVFOIoIAkXKByKiBOOGVFFLpCYyEqgghECWIE4iG1TeDxUaAgFkg2KCSXAxNdjBYNiXd3bncfvB8TaIqjavzgf292k1mnv3P3+dc+aeM8Ln80meYBSnBThN2gCnBThN2gCnBThN2gCnBThN2gCnBThN2gCnBThN2gCnBThN2gCnBThN2gCnBThN2gCnBThN2gCnBTjNE2+A+2EWCwQIAVIi6Xu6rij3+m3b9sNIeGge2ACBwJImlpVEES5ciorABUIgpfVf18Risbv3EAKfzweAlM58nngAAwSKUDAsnYBnEAP9o4jqnUSTHSStGLYNHrcPgQLcHRklJSV4PB5s20YIQSgUorm5GbfbjdvtdsQEcT9fhgQCiSRuxMkd8DQvj/4LqhhA0g6jW13oZojO+CW+/v5TuhO3EIqC6vKSSOgMzR1KQ2MDgwcPvmvP+vp6Kioq6O7uRlVVTNMEwOVyYds2UkqEEEBPClmWhRACIQS2baMoCkIILMu6Z11/6HcR7Al5A83tIy+rmJK8JXR1X2Fzw6/5x7U/k+MrZrCnmJvRy4TinQQznmLSyBW4hAfTNMnLyyMYDLJjxw5mzZrF3Llz2b9/P3PmzKG8vBxd14lEIiQSCQzDIBqNph4qmUximibRaBTDMNB1nVgshqIo6Lqeuv7jdb2m9UW/UkAAtrTQ3H5eGvtHBrjHoaBgym7Kxq9nkDaKS7eOcPzqn4glQxTnvcj0kau5druRhNUFwKjRoxBCsG/fPg4cOABAe3s7M2bMYMiQIbhcLqqqqli4cCE+n49du3axcuXK1O/du3fj9/t59dVXuXz5MpWVlRw9epSxY8dSWVnJtGnTMAyDuro61qxZg2EYKIrSZyT0rwYIBcOMMzrnBfwin51Nv2X2uGqu3j6Dbt3kQnI3F2/9Da/q5aXiNYzwT8E0Db6PX0htUVxcDMDZs2dT12bOnImqqpw5c4atW7eyaNEiPv74YyKRCO+++y5CCDZt2sSkSZMYM2YMBw8epL6+ntdff53t27czefJkdu3aRTAY5L333mP8+PG8+eabtLS0sH79ejIzM1Mp9VAGCAQ2kKXl0xW/iiXjBNQhXOrazfeRS6huBQXB8OxJFGS+zCcXXuGFUZVEk9expQQEhYWFALz11luEQiHy8vKYN28edXV1eDweFi1axMKFC9m5cycARUVFzJ49my+//BLbttmyZQurVq0CQNM0KioqKCsrY9y4cWzYsIHq6moAqquriUQieL3eVAr9L/pVA3oKEQzxjeNWdzMDPD/BsnTixm38mg+POxNLSgZ5C2gNneRO4ioBdw5h/RpIgaZpFBQUYBgGEydOZMmSJcybN4+amhoWLFhAaWkpAO+//z4tLS20tLRQWlpKOBzm2WefRVEUtm3bhtfrRVVVbt68CcD58+c5duwYy5YtIxqNcuDAAfLz82ltbe1X+EO/X4MSl6KQ4R3ON+17yfblk7QN4mYXmsuLlD2vtRx/AeHuDgb5n0aiEEq0YluCwcFsioqKOHHiBNOnT2fixIl88cUX2LZNMpmkqKiItrY2VqxYQSAQIBaLkUgkuH79Oh9++CGGYdDW1oZhGFiWxfPPP080GuXw4cMcPXqU0tJSJkyYwOLFi9m7dy8lJSWcO3cOn8/X50GrHxHQU/0zPTlowo/m9fLLYUu5EfkaW1okrW4SVgSJJFMbRlvoFD51IEkrStLqxjJt8vKGoWkajY2NCCFoaGjg/PnzLFiwgOzsbJqbmwkGgzQ0NPD5558TDodZvnw5ubm55OTkoKoqZWVluN1uli5dypQpU9i8eTPr1q1j06ZN1NXV8fbbb3Po0CEATNN8dK9BgcCWFh73AHyuLH414h06wt/w96sfgIBf5Jfzys8+ZU7hRwTUYQzKHMHPh/6ezlgzpuwG4JlnilEUhYsXLyKlJJFIUFNTk8rlqqoqEokEbW1tfPvtt5w4cYL8/HxCoRCFhYWcPn2aqqoqOjo62LhxI0eOHGH16tUEAgEqKipobW3lypUrlJeXs3btWpqamvD7/f06ZvedAkJg2Ta5GT/FlpJDLZVc6jxIdsZgZj31BwaoT3OurZYhmQXk+RTGBn9DTO/kq2t/xaVooEqampp47bXXOHz4MJqmAVBTU0NXVxft7e00NzczYcIESktLGTp0KKdOnaK2tpaSkhKysrKora1lz549lJeX09jYSH19PZZl8cYbb7Bnzx6mTp1KLBZj//79nDx5sl+hn3q8vk6CQggMK8nw7OfoToboiHxDYe50po14hyx1FE03P+VCZx3DBz7HiIxpfHLhd0iZRBFuFKEiBOi6jm3bqKqKqqpAT5gmk0kAAoEAuq7fU7UXL17M1q1bmT9/Pp999lnqutfrTRW5eDx+15pAIHBfDVafESClRFU0/nXnKxSh4Ff9RPQbHP/nR2R4cwn6xzJ15CpM2+B46wdIaaK5Akhp93QC8j+Cf3xEdbvdaJqGlBLbtlP3QM+RNxwOM3r0aO7cucN3332Hy+UiIyMDy7Lu2icjIyN16rNt+767y373AoKeP5FITDuBLe1Um6MpXmxspDRRFW+/WuO+kFIycOBAPB4PN27ceGyN0n01Q6lFP8wBepujnvZXIFCQPLr+vrea96bN4+CB5gES+cMQpJfe6Hi0w43eB3+cbfJDTYQeN/+P+cATPxNMG+C0AKdJG+C0AKdJG+C0AKdJG+C0AKdJG+C0AKdJG+C0AKdJG+C0AKdJG+C0AKdJG+C0AKdJG+C0AKd54g34N6iikeWe7t0RAAAAAElFTkSuQmCC">
-<meta name="description" content="Get a verified Reps player rating, real benchmarks against your age group, and a training plan built from your results.">
+<meta name="description" content="The Reps Score is the new standard for basketball — one verified rating, benchmarked against your peers. Every serious player has a number. Get yours.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -140,6 +140,26 @@ body{font-family:'Barlow',sans-serif;background:#090909;color:#FFF;overflow-x:hi
 .step h3{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
 .step p{font-size:13.5px;color:var(--gray);line-height:1.5}
 
+/* STANDARD / COMPARE */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px;text-align:left}
+.cmp{border-radius:18px;padding:26px 24px}
+.cmp h3{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.cmp ul{list-style:none;display:flex;flex-direction:column;gap:13px}
+.cmp li{display:flex;gap:12px;align-items:center;font-size:16px;font-weight:500}
+.cmp .m{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.cmp.old{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08)}
+.cmp.old h3{color:var(--gray)}.cmp.old li{color:#7d7d7d}
+.cmp.old .m{background:rgba(255,255,255,0.06);color:#7d7d7d}
+.cmp.new{background:linear-gradient(165deg,rgba(123,63,228,0.16),rgba(9,9,9,0.4));border:1px solid rgba(123,63,228,0.4);box-shadow:0 24px 60px -34px rgba(123,63,228,0.6)}
+.cmp.new h3{color:var(--gold)}.cmp.new li{color:#ededed}
+.cmp.new .m{background:var(--green-dim);border:1px solid var(--green-border);color:var(--green)}
+
+/* STATEMENT */
+.statement{text-align:center;padding:92px 24px;position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(123,63,228,0.16),transparent 70%)}
+.statement .big{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,6.2vw,76px);font-weight:900;line-height:0.96;text-transform:uppercase;letter-spacing:-1.5px;max-width:920px;margin:0 auto;position:relative;z-index:2}
+.statement .big span{color:var(--gold)}
+.statement .sm{position:relative;z-index:2;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--gray);letter-spacing:2px;text-transform:uppercase;margin-top:20px}
+
 /* FINAL CTA */
 .final{position:relative;overflow:hidden;text-align:center;padding:92px 24px;background:radial-gradient(ellipse 70% 90% at 50% 100%,rgba(123,63,228,0.22),transparent 70%)}
 .final .inner{position:relative;z-index:2;max-width:640px;margin:0 auto}
@@ -158,7 +178,8 @@ body{font-family:'Barlow',sans-serif;background:#090909;color:#FFF;overflow-x:hi
 
 /* RESPONSIVE */
 @media(max-width:940px){
-  .hero-grid,.plan-grid{grid-template-columns:1fr;gap:34px}
+  .hero-grid,.plan-grid,.compare{grid-template-columns:1fr;gap:34px}
+  .compare{gap:18px}
   .hero .sub{max-width:none}
   .perks{grid-template-columns:repeat(3,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
@@ -194,12 +215,12 @@ body{font-family:'Barlow',sans-serif;background:#090909;color:#FFF;overflow-x:hi
   <div class="court-lines"></div>
   <div class="hero-grid">
     <div class="fade-up">
-      <div class="badge">🏀 Player Evaluation</div>
-      <h1>Your game,<em>rated.</em></h1>
-      <p class="sub">One evaluation. A verified score, real benchmarks, and a plan built for you.</p>
+      <div class="badge">🏀 The New Standard</div>
+      <h1>Every serious player<em> has a number.</em></h1>
+      <p class="sub">The Reps Score — one verified rating, benchmarked against your peers. Get yours.</p>
       <div class="cta-row">
-        <a class="btn-purple" href="/combine-signup">Get Evaluated →</a>
-        <a class="btn-out" href="#how">How it works</a>
+        <a class="btn-purple" href="/combine-signup">Get Your Number →</a>
+        <a class="btn-out" href="#standard">Why it matters</a>
       </div>
     </div>
     <div class="rcard fade-up">
@@ -236,10 +257,44 @@ body{font-family:'Barlow',sans-serif;background:#090909;color:#FFF;overflow-x:hi
 <text x="114.7" y="89.0" text-anchor="end" font-family="Barlow Condensed,sans-serif" font-size="12.5" font-weight="700" fill="#fff">FINISHING <tspan fill="#9B67EE">83</tspan></text>
 </svg>
       </div>
-      <div class="rfoot">Sample player rating</div>
+      <div class="rfoot">Sample · The Reps Score</div>
     </div>
   </div>
 </header>
+
+<!-- THE NEW STANDARD -->
+<section class="sec center" id="standard">
+  <span class="section-label fade-up">The New Standard</span>
+  <h2 class="fade-up">Business got NPS.<br>The game gets <span class="gold">the Reps Score.</span></h2>
+  <p class="kicker fade-up">Basketball never had one number every player owns and every coach can read. Now it does — measured the same way, every time.</p>
+  <div class="compare">
+    <div class="cmp old fade-up">
+      <h3>Without a number</h3>
+      <ul>
+        <li><span class="m">✕</span> Highlight reels &amp; hype</li>
+        <li><span class="m">✕</span> Word of mouth</li>
+        <li><span class="m">✕</span> Gut-feel rankings</li>
+        <li><span class="m">✕</span> Hope you get seen</li>
+      </ul>
+    </div>
+    <div class="cmp new fade-up">
+      <h3>With your Reps Score</h3>
+      <ul>
+        <li><span class="m">✓</span> One verified rating</li>
+        <li><span class="m">✓</span> Benchmarked vs. your peers</li>
+        <li><span class="m">✓</span> Recruiter-ready proof</li>
+        <li><span class="m">✓</span> You control the story</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="statement band">
+  <div class="court-lines"></div>
+  <p class="big fade-up">Talent gets noticed.<br><span>Proof gets picked.</span></p>
+  <p class="sm fade-up">If you're not measured, you're guessing.</p>
+</section>
 
 <!-- BENCHMARKS -->
 <section class="band"><div class="sec">
@@ -344,9 +399,10 @@ body{font-family:'Barlow',sans-serif;background:#090909;color:#FFF;overflow-x:hi
 <section class="final">
   <div class="court-lines"></div>
   <div class="inner fade-up">
-    <h2>See <span>your numbers.</span></h2>
+    <span class="section-label gold-label" style="margin-bottom:12px">Join the Movement</span>
+    <h2>Don't get left <span>unmeasured.</span></h2>
     <div class="cta-row">
-      <a class="btn-gold" href="/combine-signup">Get Evaluated →</a>
+      <a class="btn-gold" href="/combine-signup">Get Your Number →</a>
       <a class="btn-out" href="https://apps.apple.com/us/app/reps-training/id6754618410" target="_blank" rel="noopener">Download the App</a>
     </div>
     <p class="fine">Questions? cj@repstraining.com</p>
