@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Reps — Player Evaluation</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<meta name="description" content="A Reps player evaluation turns your game into verified numbers — measurables, athletic testing, shooting, and skill scored by certified trainers — so every hour of training after it actually counts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --purple:#7B3FE4;--purple-light:#9B67EE;--purple-dim:rgba(123,63,228,0.15);
+  --gold:#F5A623;--gold-dim:rgba(245,166,35,0.12);--gold-border:rgba(245,166,35,0.35);
+  --white:#FFF;--gray:#A0A0A0;--green:#22C55E;
+  --green-dim:rgba(34,197,94,0.12);--green-border:rgba(34,197,94,0.3);
+}
+html{background:#090909!important;color-scheme:dark;scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:#090909;color:#FFF;overflow-x:hidden}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:300;background:rgba(9,9,9,0.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,0.07)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:64px}
+.nav-logo-link{display:flex;align-items:center;flex-shrink:0;cursor:pointer;text-decoration:none}
+.nav-logo{height:30px;width:auto;display:block}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-cta{display:inline-block;background:var(--gold);color:#090909;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:9px 20px;border-radius:100px;cursor:pointer;border:none;white-space:nowrap;transition:opacity 0.2s;text-decoration:none}
+.nav-cta:hover{opacity:0.85}
+.nav-tabs{display:flex;align-items:center;gap:0;border-top:1px solid rgba(255,255,255,0.06);overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:0 24px}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tab{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gray);cursor:pointer;border:none;background:transparent;padding:12px 16px;white-space:nowrap;border-bottom:2px solid transparent;transition:color 0.2s,border-color 0.2s}
+.nav-tab:hover{color:var(--white)}
+.nav-tab.active{color:var(--white);border-bottom-color:var(--purple)}
+
+/* ── SHARED ── */
+.section-label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--purple-light);margin-bottom:18px}
+.gold-label{color:var(--gold)}
+.btn-gold{display:inline-block;background:var(--gold);color:#090909;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:16px 44px;border-radius:100px;cursor:pointer;border:none;transition:opacity 0.2s;text-decoration:none}
+.btn-gold:hover{opacity:0.85}
+.btn-purple{display:inline-block;background:var(--purple);color:#FFF;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:16px 44px;border-radius:100px;cursor:pointer;border:none;transition:opacity 0.2s;text-decoration:none}
+.btn-purple:hover{opacity:0.85}
+.btn-out{display:inline-block;border:1.5px solid rgba(255,255,255,0.2);color:var(--gray);font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:16px 36px;border-radius:100px;cursor:pointer;background:transparent;transition:all 0.2s;text-decoration:none}
+.btn-out:hover{border-color:var(--white);color:var(--white)}
+.cta-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px}
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity 0.5s ease,transform 0.5s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── COURT LINES BG ── */
+.court-lines{position:absolute;inset:0;z-index:0;opacity:0.04;background-image:linear-gradient(0deg,transparent 49.5%,rgba(255,255,255,.8) 49.5%,rgba(255,255,255,.8) 50.5%,transparent 50.5%),linear-gradient(90deg,transparent 49.5%,rgba(255,255,255,.8) 49.5%,rgba(255,255,255,.8) 50.5%,transparent 50.5%);background-size:80px 80px}
+
+/* ── HERO ── */
+.pe-hero{position:relative;overflow:hidden;text-align:center;padding:150px 24px 84px;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(123,63,228,0.18),transparent 70%)}
+.pe-hero .inner{position:relative;z-index:2;max-width:840px;margin:0 auto}
+.pe-badge{display:inline-flex;align-items:center;gap:8px;background:var(--purple-dim);border:1px solid rgba(123,63,228,0.4);border-radius:100px;padding:6px 16px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:2px;color:var(--purple-light);text-transform:uppercase;margin-bottom:24px}
+.pe-hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(40px,7vw,84px);font-weight:900;line-height:0.95;text-transform:uppercase;letter-spacing:-1px;margin-bottom:22px}
+.pe-hero h1 em{color:var(--purple-light);font-style:normal;display:block}
+.pe-hero .sub{font-size:clamp(17px,2vw,20px);color:var(--gray);line-height:1.6;max-width:620px;margin:0 auto 36px}
+
+/* ── SECTION SHELL ── */
+.pe-sec{position:relative;padding:80px 48px;max-width:1120px;margin:0 auto}
+.pe-sec.narrow{max-width:920px}
+.pe-sec h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(30px,4vw,52px);font-weight:900;line-height:0.98;text-transform:uppercase;letter-spacing:-1px;margin-bottom:20px}
+.pe-sec h2 em{color:var(--purple-light);font-style:normal}
+.pe-sec h2 .gold{color:var(--gold)}
+.pe-lead{font-size:clamp(16px,1.8vw,19px);color:var(--gray);line-height:1.7;max-width:680px}
+.pe-center{text-align:center}
+.pe-center .pe-lead{margin-left:auto;margin-right:auto}
+.pe-band{border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.015)}
+
+/* ── WHY / PILLARS ── */
+.pe-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.pe-pillar{background:linear-gradient(160deg,rgba(123,63,228,0.08),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:32px 28px}
+.pe-pillar .n{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:2px;color:var(--purple-light);margin-bottom:14px}
+.pe-pillar h3{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;line-height:1.05}
+.pe-pillar p{font-size:15px;color:var(--gray);line-height:1.6}
+
+/* ── WHAT WE MEASURE (cards) ── */
+.pe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.pe-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:28px 24px;transition:border-color 0.2s,transform 0.2s,background 0.2s}
+.pe-card:hover{border-color:rgba(123,63,228,0.5);background:rgba(123,63,228,0.06);transform:translateY(-3px)}
+.pe-card .ico{font-size:26px;margin-bottom:16px;display:block}
+.pe-card h3{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.pe-card p{font-size:14.5px;color:var(--gray);line-height:1.6}
+
+/* ── BENEFITS ── */
+.pe-benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+.pe-benefit{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:26px 26px}
+.pe-benefit .bico{flex-shrink:0;width:46px;height:46px;border-radius:12px;background:var(--purple-dim);border:1px solid rgba(123,63,228,0.4);display:flex;align-items:center;justify-content:center;font-size:22px}
+.pe-benefit h3{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;line-height:1.1}
+.pe-benefit p{font-size:14.5px;color:var(--gray);line-height:1.6}
+
+/* ── HOW IT WORKS (steps) ── */
+.pe-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;counter-reset:step}
+.pe-step{position:relative;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:30px 22px}
+.pe-step .num{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;line-height:1;color:var(--purple);opacity:0.9;margin-bottom:14px}
+.pe-step h3{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;line-height:1.05}
+.pe-step p{font-size:14px;color:var(--gray);line-height:1.55}
+
+/* ── PROFILE / RECRUITER SPLIT ── */
+.pe-split{display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center}
+.pe-split .copy h2{margin-bottom:18px}
+.pe-checklist{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.pe-checklist li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#d7d7d7;line-height:1.5}
+.pe-checklist li .ck{flex-shrink:0;color:var(--green);font-weight:800;margin-top:1px}
+/* profile card */
+.pe-profile{background:linear-gradient(165deg,rgba(123,63,228,0.14),rgba(9,9,9,0.6));border:1px solid rgba(123,63,228,0.35);border-radius:22px;padding:30px 28px;box-shadow:0 24px 60px -30px rgba(123,63,228,0.6)}
+.pe-profile .phead{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:20px}
+.pe-profile .pavatar{width:52px;height:52px;border-radius:50%;background:var(--purple);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900}
+.pe-profile .pname{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;text-transform:uppercase;line-height:1}
+.pe-profile .prole{font-size:12.5px;color:var(--gray);margin-top:3px}
+.pe-verified{margin-left:auto;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--green);background:var(--green-dim);border:1px solid var(--green-border);border-radius:100px;padding:5px 12px;white-space:nowrap}
+.pe-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pe-stat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:14px 16px}
+.pe-stat .v{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;line-height:1}
+.pe-stat .l{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-top:5px}
+.pe-profile .pfoot{margin-top:18px;font-size:11.5px;color:rgba(255,255,255,0.35);text-align:center;line-height:1.4}
+
+/* ── CREDIBILITY BAND ── */
+.pe-cred{text-align:center}
+.pe-cred .quote{font-family:'Barlow Condensed',sans-serif;font-size:clamp(24px,3.2vw,40px);font-weight:700;line-height:1.15;max-width:860px;margin:0 auto 20px}
+.pe-cred .quote span{color:var(--gold)}
+.pe-cred .attrib{font-size:14px;color:var(--gray);letter-spacing:1px;text-transform:uppercase}
+
+/* ── FINAL CTA ── */
+.pe-final{position:relative;overflow:hidden;text-align:center;padding:96px 24px;background:radial-gradient(ellipse 70% 90% at 50% 100%,rgba(123,63,228,0.22),transparent 70%)}
+.pe-final .inner{position:relative;z-index:2;max-width:720px;margin:0 auto}
+.pe-final h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(34px,5.5vw,64px);font-weight:900;text-transform:uppercase;line-height:0.98;letter-spacing:-1px;margin-bottom:16px}
+.pe-final h2 span{color:var(--gold)}
+.pe-final p{font-size:17px;color:var(--gray);line-height:1.6;margin-bottom:34px}
+.pe-final .fine{margin-top:22px;font-size:13px;color:rgba(255,255,255,0.35)}
+
+/* ── FOOTER ── */
+.footer{background:#0A0A0A;border-top:1px solid rgba(255,255,255,0.06);padding:40px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.footer-logo{height:26px;width:auto}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:12px;color:var(--gray);cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;text-decoration:none}
+.footer-links a:hover{color:var(--white)}
+.footer-tag{font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:2px;text-transform:uppercase}
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  .nav-top{padding:0 20px}
+  .nav-tabs{padding:0 12px}
+  .nav-tab{padding:10px 12px;font-size:13px;letter-spacing:0.5px}
+  .pe-hero{padding:130px 22px 64px}
+  .pe-sec{padding:60px 24px}
+  .pe-pillars,.pe-grid,.pe-benefits,.pe-steps{grid-template-columns:1fr}
+  .pe-split{grid-template-columns:1fr;gap:34px}
+  .footer{padding:28px 24px;flex-direction:column;gap:16px;text-align:center}
+  .footer-links{justify-content:center}
+}
+@media(max-width:560px){
+  .pe-stats{grid-template-columns:1fr 1fr}
+  .pe-benefit{flex-direction:column;gap:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nav-top">
+    <a class="nav-logo-link" onclick="showPage('home')">
+      <img src="data:image/png;base64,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" alt="Reps" class="nav-logo">
+    </a>
+    <div class="nav-right">
+      <a class="nav-cta" href="https://apps.apple.com/us/app/reps-training/id6754618410" target="_blank" rel="noopener">Download App</a>
+    </div>
+  </div>
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab" id="nav-home" onclick="showPage('home')">Home</button>
+    <button class="nav-tab" id="nav-trainers" onclick="showPage('trainers')">Trainers</button>
+    <button class="nav-tab" id="nav-parents" onclick="showPage('parents')">Players &amp; Parents</button>
+    <button class="nav-tab" id="nav-combine" onclick="showPage('combine')">Combine</button>
+    <button class="nav-tab active" id="nav-evaluation" onclick="showPage('evaluation')">Evaluation</button>
+    <button class="nav-tab" id="nav-pricing" onclick="showPage('pricing')">App Pricing</button>
+    <button class="nav-tab" id="nav-support" onclick="showPage('support')">Support</button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="pe-hero">
+  <div class="court-lines"></div>
+  <div class="inner fade-up">
+    <div class="pe-badge">🏀 Player Evaluation</div>
+    <h1>Know exactly where you stand.<em>And what to work on next.</em></h1>
+    <p class="sub">A Reps evaluation turns your game into real, verified numbers — measured by certified trainers and saved to your profile — so every hour you train after it actually counts.</p>
+    <div class="cta-row">
+      <a class="btn-purple" href="/combine-signup">Get Evaluated →</a>
+      <a class="btn-out" href="#benefits">See the Benefits</a>
+    </div>
+  </div>
+</header>
+
+<!-- ── WHY WE EVALUATE ── -->
+<section class="pe-sec narrow pe-center">
+  <span class="section-label fade-up">Why We Evaluate</span>
+  <h2 class="fade-up">You can't improve what you've <em>never measured.</em></h2>
+  <p class="pe-lead fade-up">Most players train hard — but blind. They guess at their weaknesses, chase the wrong drills, and have no honest way to know if they're actually getting better. An evaluation replaces the guesswork with data: a clear, verified snapshot of where you are today, so the work you put in tomorrow is aimed at the right thing.</p>
+  <div class="pe-pillars">
+    <div class="pe-pillar fade-up">
+      <div class="n">01</div>
+      <h3>An Honest Baseline</h3>
+      <p>Real numbers, not opinions. See your measurables, athleticism, and skill scored the same way for every athlete — no bias, no hype.</p>
+    </div>
+    <div class="pe-pillar fade-up">
+      <div class="n">02</div>
+      <h3>A Clear Plan</h3>
+      <p>Your results show exactly where the gaps are, so your training targets what will actually move your game — instead of what already feels comfortable.</p>
+    </div>
+    <div class="pe-pillar fade-up">
+      <div class="n">03</div>
+      <h3>Proof of Progress</h3>
+      <p>Get measured again and watch the numbers move. Growth you can see is growth you can trust — and it's the best motivation there is.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHAT WE MEASURE ── -->
+<section class="pe-band">
+  <div class="pe-sec">
+    <div class="pe-center">
+      <span class="section-label fade-up">What Gets Measured</span>
+      <h2 class="fade-up">Every part of your game — <em>captured and scored.</em></h2>
+      <p class="pe-lead fade-up" style="margin:0 auto">A full evaluation goes far beyond height and weight. We capture the physical, the athletic, and the skill — verified by Reps-certified trainers and logged straight to your profile.</p>
+    </div>
+    <div class="pe-grid">
+      <div class="pe-card fade-up">
+        <span class="ico">📏</span>
+        <h3>Physical Measurables</h3>
+        <p>Height, wingspan, standing reach, and weight — the verified frame that college coaches ask about first.</p>
+      </div>
+      <div class="pe-card fade-up">
+        <span class="ico">⚡</span>
+        <h3>Athletic Testing</h3>
+        <p>Vertical leap, lane agility, and speed benchmarks that show your explosiveness and how you move.</p>
+      </div>
+      <div class="pe-card fade-up">
+        <span class="ico">🎯</span>
+        <h3>Shooting</h3>
+        <p>Timed, tracked shooting stations that test your range, mechanics, and consistency under pressure.</p>
+      </div>
+      <div class="pe-card fade-up">
+        <span class="ico">🏀</span>
+        <h3>Skill &amp; Ball Handling</h3>
+        <p>On-court skill drills evaluated and scored by certified trainers — dribbling, finishing, and control.</p>
+      </div>
+      <div class="pe-card fade-up">
+        <span class="ico">🧠</span>
+        <h3>Game IQ &amp; Compete</h3>
+        <p>Live 3-on-3 action reveals decision-making, basketball IQ, and the competitive instincts a stat sheet can't.</p>
+      </div>
+      <div class="pe-card fade-up">
+        <span class="ico">✅</span>
+        <h3>Verified &amp; Saved</h3>
+        <p>Every result is reviewed by our staff and saved to your Reps profile — accurate, trusted, and always with you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BENEFITS TO THE ATHLETE ── -->
+<section class="pe-sec" id="benefits">
+  <div class="pe-center">
+    <span class="section-label gold-label fade-up">The Athlete's Payoff</span>
+    <h2 class="fade-up">What you <span class="gold">walk away</span> with.</h2>
+    <p class="pe-lead fade-up" style="margin:0 auto">An evaluation isn't a report card you file away. It's a tool that changes how you train, how you're seen, and how you show up.</p>
+  </div>
+  <div class="pe-benefits">
+    <div class="pe-benefit fade-up">
+      <div class="bico">🎯</div>
+      <div><h3>A Clear Starting Point</h3><p>Stop guessing where you rank. Walk away with numbers you can trust and a real understanding of your strengths and gaps.</p></div>
+    </div>
+    <div class="pe-benefit fade-up">
+      <div class="bico">🗺️</div>
+      <div><h3>Training That Targets Your Weaknesses</h3><p>Your results become a personalized roadmap — so your reps go toward what will actually raise your ceiling.</p></div>
+    </div>
+    <div class="pe-benefit fade-up">
+      <div class="bico">📈</div>
+      <div><h3>Progress You Can Measure</h3><p>Re-test down the road and watch the numbers climb. Seeing the growth keeps you driven and holds you accountable.</p></div>
+    </div>
+    <div class="pe-benefit fade-up">
+      <div class="bico">🎓</div>
+      <div><h3>A Recruiter-Ready Profile</h3><p>Verified stats you can share with college coaches and scouts — opt-in, your choice, always. Get on the radar with proof.</p></div>
+    </div>
+    <div class="pe-benefit fade-up">
+      <div class="bico">🔥</div>
+      <div><h3>Confidence That's Earned</h3><p>Know your worth backed by data. Nothing builds a competitor's belief like seeing their own numbers in black and white.</p></div>
+    </div>
+    <div class="pe-benefit fade-up">
+      <div class="bico">🤝</div>
+      <div><h3>Accountability Between Sessions</h3><p>A baseline keeps you honest. When you know what you're chasing, it's a lot harder to coast on an off day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="pe-band">
+  <div class="pe-sec">
+    <div class="pe-center">
+      <span class="section-label fade-up">How It Works</span>
+      <h2 class="fade-up">From court to profile <em>in four steps.</em></h2>
+    </div>
+    <div class="pe-steps">
+      <div class="pe-step fade-up"><div class="num">1</div><h3>Get Tested</h3><p>Run through measurements, athletic testing, shooting, and skill stations with Reps-certified trainers.</p></div>
+      <div class="pe-step fade-up"><div class="num">2</div><h3>Get Verified</h3><p>Our staff reviews and verifies every result, so what lands on your profile is accurate and trusted.</p></div>
+      <div class="pe-step fade-up"><div class="num">3</div><h3>Saved to Profile</h3><p>Your stats are logged straight to your free Reps profile — your story, always with you.</p></div>
+      <div class="pe-step fade-up"><div class="num">4</div><h3>Train &amp; Repeat</h3><p>Attack your gaps in the app, then re-test to prove the progress and reset the bar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VERIFIED PROFILE / RECRUITER ── -->
+<section class="pe-sec">
+  <div class="pe-split">
+    <div class="copy">
+      <span class="section-label fade-up">Your Stats. Your Story.</span>
+      <h2 class="fade-up">A verified profile <em>that opens doors.</em></h2>
+      <p class="pe-lead fade-up">Anyone can claim a number. A Reps evaluation gives you verified numbers — reviewed by our staff and saved to your profile. Opt in, and that profile becomes something you can put in front of college recruiters and scouts with total confidence.</p>
+      <ul class="pe-checklist fade-up">
+        <li><span class="ck">✓</span> Staff-verified stats you and coaches can trust</li>
+        <li><span class="ck">✓</span> Shareable with recruiters &amp; scouts — opt-in, your choice</li>
+        <li><span class="ck">✓</span> A single home for your measurables and progress over time</li>
+        <li><span class="ck">✓</span> A free Reps account, created for you when you're evaluated</li>
+      </ul>
+    </div>
+    <div class="pe-profile fade-up" aria-label="Example verified player profile">
+      <div class="phead">
+        <div class="pavatar">CW</div>
+        <div>
+          <div class="pname">CJ Wilcox</div>
+          <div class="prole">Former NBA Pro · 2014 Draft Pick</div>
+        </div>
+        <div class="pe-verified">✓ Verified</div>
+      </div>
+      <div class="pe-stats">
+        <div class="pe-stat"><div class="v">6'5"</div><div class="l">Height (w/ shoes)</div></div>
+        <div class="pe-stat"><div class="v">6'9.75"</div><div class="l">Wingspan</div></div>
+        <div class="pe-stat"><div class="v">8'4.5"</div><div class="l">Standing Reach</div></div>
+        <div class="pe-stat"><div class="v">201 lbs</div><div class="l">Weight</div></div>
+      </div>
+      <div class="pfoot">Example profile — CJ's official NBA Combine measurements.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CREDIBILITY ── -->
+<section class="pe-band">
+  <div class="pe-sec narrow pe-cred">
+    <p class="quote fade-up">Built by people who've been measured at the <span>highest level</span> — and know how much the right numbers change a player's path.</p>
+    <p class="attrib fade-up">Reps · Co-founded with former NBA pro CJ Wilcox</p>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="pe-final">
+  <div class="court-lines"></div>
+  <div class="inner fade-up">
+    <h2>Ready to see <span>your numbers?</span></h2>
+    <p>Get evaluated, get verified, and start training with a plan. Your next level starts with knowing exactly where you stand today.</p>
+    <div class="cta-row">
+      <a class="btn-gold" href="/combine-signup">Get Evaluated →</a>
+      <a class="btn-out" href="https://apps.apple.com/us/app/reps-training/id6754618410" target="_blank" rel="noopener">Download the App</a>
+    </div>
+    <p class="fine">Questions? Reach us at cj@repstraining.com</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <img src="data:image/png;base64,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" alt="Reps" class="footer-logo">
+  <div class="footer-links">
+    <a onclick="showPage('home')">Home</a><a onclick="showPage('trainers')">Trainers</a><a onclick="showPage('parents')">Players &amp; Parents</a><a onclick="showPage('combine')">Combine</a><a onclick="showPage('evaluation')">Evaluation</a><a onclick="showPage('pricing')">Pricing</a><a onclick="showPage('support')">Support</a><a onclick="showPage('privacy')">Privacy Policy</a><a onclick="showPage('terms')">Terms &amp; Conditions</a>
+  </div>
+  <div class="footer-tag">Every Rep Counts · © 2026 Reps</div>
+</footer>
+
+<script>
+function showPage(id){
+  var map={home:'/',trainers:'/trainers',parents:'/players-parents',combine:'/combine-signup',evaluation:'/player-evaluation',support:'/support',pricing:'/pricing',privacy:'/privacy',terms:'/terms'};
+  var url=map[id]||'/';
+  try{ (window.top||window).location.href=url; }catch(e){ window.location.href=url; }
+}
+(function(){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  },{threshold:0.08});
+  document.querySelectorAll('.fade-up').forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+</body>
+</html>

@@ -1133,6 +1133,7 @@ body{font-family:'Barlow',sans-serif;background:#090909;color:#FFF;overflow-x:hi
     <button class="nav-tab" id="nav-trainers" onclick="showPage('trainers')">Trainers</button>
     <button class="nav-tab" id="nav-parents" onclick="showPage('parents')">Players &amp; Parents</button>
     <button class="nav-tab" id="nav-combine" onclick="showPage('combine')">Combine</button>
+    <button class="nav-tab" id="nav-evaluation" onclick="showPage('evaluation')">Evaluation</button>
     <button class="nav-tab" id="nav-pricing" onclick="showPage('pricing')">App Pricing</button>
     <button class="nav-tab" id="nav-support" onclick="showPage('support')">Support</button>
   </div>
@@ -1228,7 +1229,7 @@ body{font-family:'Barlow',sans-serif;background:#090909;color:#FFF;overflow-x:hi
 
 <script>
 function showPage(id){
-  var map={home:'/',trainers:'/trainers',parents:'/players-parents',combine:'/combine-signup',support:'/support',pricing:'/pricing',privacy:'/privacy',terms:'/terms'};
+  var map={home:'/',trainers:'/trainers',parents:'/players-parents',combine:'/combine-signup',evaluation:'/player-evaluation',support:'/support',pricing:'/pricing',privacy:'/privacy',terms:'/terms'};
   var url=map[id]||'/';
   try{ (window.top||window).location.href=url; }catch(e){ window.location.href=url; }
 }
